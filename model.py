@@ -12,13 +12,11 @@ def build_token_to_id_vocab(sentences, specials=('<pad>', '<bos>', '<eos>', '<un
     for idx, special in enumerate(list(specials)):
         token_to_id[special] = idx
     
-    next_id = 4
     for sentence in sentences:
         words = sentence.split(" ")
         for word in words:
             if word not in token_to_id:
-                token_to_id[word] = next_id
-                next_id += 1
+                token_to_id[word] = len(token_to_id)
     
     return token_to_id
 
