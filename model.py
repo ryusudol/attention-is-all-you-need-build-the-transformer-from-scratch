@@ -47,10 +47,11 @@ def decode_ids_to_tokens(ids, id_to_token):
 
 # Step 5 - pad_id_sequence
 def pad_id_sequence(ids, max_len, pad_id):
-    if len(ids) < max_len:
-        ids.extend([pad_id for _ in range(max_len - len(ids))])
-    elif len(ids) > max_len:
-        del ids[max_len - len(ids):]
+    diff = max_len - len(ids)
+    if diff > 0:
+        ids.extend([pad_id for _ in range(diff)])
+    elif diff < 0:
+        del ids[diff:]
     return ids
 
 # Step 6 - stack_padded_sequences_to_batch (not yet solved)
